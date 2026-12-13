@@ -1,5 +1,72 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><title>juanazzurro</title>
-<meta http-equiv="refresh" content="0; url=./mapa-cp/">
-<link rel="canonical" href="./mapa-cp/"></head>
-<body><a href="./mapa-cp/">Mapa de Ciencia Política UBA</a></body></html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>juanazzurro</title>
+<meta name="description" content="Índice de las páginas y herramientas de juanazzurro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Public+Sans:wght@400;500&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F2F4F8; --surface:#FFFFFF; --ink:#131A2B; --muted:#5A6377;
+    --line:#D3D9E4; --accent:#1D4ED8;
+    --f-display:"Archivo","Arial Narrow",system-ui,sans-serif;
+    --f-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.5}
+  main{max-width:720px;margin:0 auto;padding:64px 20px 48px}
+  h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2.2rem,6vw,3.2rem);letter-spacing:-.02em;margin:0 0 6px}
+  .sub{color:var(--muted);margin:0 0 40px}
+  ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  a.card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;
+    padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    color:inherit;text-decoration:none;transition:border-color .15s,transform .15s,box-shadow .15s}
+  a.card:hover,a.card:focus-visible{border-color:var(--accent);transform:translateY(-1px);box-shadow:0 4px 14px rgba(19,26,43,.07);outline:none}
+  .name{font-family:var(--f-display);font-weight:600;font-size:1.2rem}
+  .desc{grid-column:1;color:var(--muted);font-size:.95rem}
+  .path{grid-column:2;grid-row:1 / span 2;font-family:var(--f-mono);font-size:.85rem;color:var(--accent)}
+  footer{margin-top:48px;color:var(--muted);font-size:.85rem}
+  @media (max-width:520px){
+    a.card{grid-template-columns:1fr}
+    .path{grid-column:1;grid-row:auto}
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>juanazzurro</h1>
+  <p class="sub">Todo lo que vive en este sitio, en un solo lugar.</p>
+
+  <!-- Para sumar una página nueva, copiá un <li> y cambiá el link, el nombre y la descripción. -->
+  <ul>
+    <li>
+      <a class="card" href="./mapa-cp/">
+        <span class="name">Mapa de Ciencia Política UBA</span>
+        <span class="desc">Materias, correlativas y plan de cursada (plan 8558/17).</span>
+        <span class="path">/mapa-cp</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="./corrector/">
+        <span class="name">Corrector</span>
+        <span class="desc">Corrige ortografía y gramática en copys. Si está bien, devuelve OK.</span>
+        <span class="path">/corrector</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="./placatron/">
+        <span class="name">Placatrón 3000</span>
+        <span class="desc">Armado de placas: textuales, placaticias, citas y carruseles de fotos.</span>
+        <span class="path">/placatron</span>
+      </a>
+    </li>
+  </ul>
+
+  <footer>juanazzurro.github.io</footer>
+</main>
+</body>
+</html>
