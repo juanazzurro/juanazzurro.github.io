@@ -138,6 +138,7 @@ svg.edges path.dim{opacity:.15}
 .req{font-size:14px;color:var(--muted)} .req b{color:var(--ink)}
 
 .plan{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.plan.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .term{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .term.summer{background:transparent;border-style:dashed}
 .term h3{font-size:18px;font-weight:750;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
@@ -151,8 +152,8 @@ svg.edges path.dim{opacity:.15}
 button.pi:hover{border-color:var(--ink)}
 .plannotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px;font-size:13.5px;color:var(--muted);margin:0;padding:0;list-style:none}
 .plannotes b{color:var(--ink)}
-@media (max-width:1000px){.plan{grid-template-columns:repeat(2,minmax(0,1fr))}.plannotes{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:520px){.plan{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1000px){.plan,.plan.four{grid-template-columns:repeat(2,minmax(0,1fr))}.plannotes{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.plan,.plan.four{grid-template-columns:minmax(0,1fr)}}
 footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:6px;max-width:90ch}
 footer a{color:var(--accent)}
 
@@ -187,14 +188,28 @@ footer a{color:var(--accent)}
 
   <section style="display:flex;flex-direction:column;gap:14px">
     <div>
-      <div class="eyebrow">Mi plan · Orientación Opinión Pública · 14 materias restantes</div>
-      <h2>De acá al título: 1er cuatrimestre 2028</h2>
+      <div class="eyebrow">Plan A · Con cursos de verano · Orientación Opinión Pública · 14 materias restantes</div>
+      <h2>Plan A: título en el 1er cuatrimestre 2028</h2>
     </div>
     <div class="plan" id="plan"></div>
     <ul class="plannotes">
       <li><b>Opinión Pública es la llave.</b> Abre todo el Ciclo Orientado (ya tenés más de 12 del Ciclo General). Tenela aprobada antes de anotarte al 2C 2027.</li>
       <li><b>Ciencia de Datos solo se da en el 1er cuatrimestre</b> y pide OP aprobada, así que el 1C 2028 es el primero posible. Solo apareció en 2026: si no se repite, va otro seminario.</li>
       <li><b>Veranos sin apuestas:</b> SPC está confirmada para 2027; Historia Latinoamericana y APP no se ofrecen, así que van en cuatrimestre. En 2028 va Teoría y Derecho Constitucional, que se da todos los veranos; el plan B es Teoría de las RRII, que se dio en 2025, 2026 y 2027. El idioma va por examen global.</li>
+    </ul>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:14px" id="planb-sec">
+    <div>
+      <div class="eyebrow">Plan B · Sin cursos de verano · 4 materias por cuatrimestre</div>
+      <h2>Plan B: título en el 2º cuatrimestre 2028</h2>
+      <p class="lede">Si no cursás en ningún verano, las 14 materias entran en cuatro cuatrimestres, uno más que en el Plan A. El orden pone primero las tres materias que destraban otras, y deja para el final las que se dan todos los cuatrimestres.</p>
+    </div>
+    <div class="plan four" id="planb"></div>
+    <ul class="plannotes">
+      <li><b>Lo que frena es la cantidad, no las correlativas.</b> A cada materia que te queda le falta como mucho un paso: OP abre el Ciclo Orientado, Historia Latinoamericana abre Política Latinoamericana y SPC abre Política Argentina. Con las tres en el 1C 2027, desde el 2C no queda nada trabado.</li>
+      <li><b>Ciencia de Datos fija el 1C 2028.</b> Solo se da en el 1er cuatrimestre y pide OP aprobada, así que no puede ir antes. Si ese año no se ofrece, la reemplaza cualquier seminario y el plan no cambia.</li>
+      <li><b>Atajo sin veranos:</b> si en el 1C y el 2C 2027 hacés 5 materias (sumando Derecho y Teoría de las RRII), terminás en el 1C 2028, igual que el Plan A. Si no, el 2C 2028 queda liviano, con dos materias que se dan siempre, y tenés tiempo para finales e idioma.</li>
     </ul>
   </section>
 
@@ -389,9 +404,18 @@ const PLAN=[
  {t:"Verano 2028",s:1,i:[{id:"tdc",w:"Se da todos los veranos. Plan B: Teoría de las RRII"}]},
  {t:"1C 2028",i:[{o:"sem1",c:"12631 · Seminario",n:"Ciencia de Datos para Politólogas/os"},{o:"OP-e0",c:"Electiva OP",n:"Comunicación y discurso político",w:"O Comportamiento político y electoral"},{o:"OP-t",c:"5544 · Taller",n:"Taller Opinión pública"},{id:"tri",w:"O Derecho, si RRII va en verano"}]}
 ];
-const planEl=document.getElementById("plan");
+const PLANB=[
+ {t:"1C 2027",i:[{id:"op",w:"Cabecera: abre el Ciclo Orientado"},{id:"hl",w:"Destraba Política Latinoamericana"},{id:"spc",w:"Destraba Política Argentina"},{id:"filo",w:"O Derecho Constitucional"}]},
+ {t:"2C 2027",i:[{o:"OP-e2",c:"5528 · Electiva OP",n:"Metodología de análisis en opinión pública"},{id:"pl"},{id:"parg"},{id:"app"}]},
+ {t:"1C 2028",i:[{o:"sem1",c:"12631 · Seminario",n:"Ciencia de Datos para Politólogas/os",w:"Solo 1er cuatrimestre"},{o:"OP-e0",c:"Electiva OP",n:"Comunicación y discurso político",w:"O Comportamiento político y electoral"},{id:"tri"},{id:"tdc",w:"O Filosofía"}]},
+ {t:"2C 2028",i:[{o:"OP-t",c:"5544 · Taller",n:"Taller Opinión pública",w:"Se da todos los cuatrimestres"},{o:"sem2",c:"Seminario libre",n:"2º seminario",w:"Cualquiera de la oferta"}]}
+];
+const planEl=document.getElementById("plan"),planbEl=document.getElementById("planb");
 function renderPlan(){
-  planEl.innerHTML=PLAN.map(p=>{
+  planEl.innerHTML=planHTML(PLAN);planbEl.innerHTML=planHTML(PLANB);
+}
+function planHTML(P){
+  return P.map(p=>{
     const items=p.i.map(x=>{
       if(x.id){const d=has(x.id);return `<button type="button" class="pi${d?" done":""}" data-go="${x.id}"><span class="c">${G[x.id].c}${CAB[x.id]?" · Cabecera "+CAB[x.id].k:""}</span><span class="n">${G[x.id].n}</span>${x.w?`<span class="why">${x.w}</span>`:""}</button>`}
       const d=S.od.includes(x.o);return `<div class="pi o${d?" done":""}"><span class="c">${x.c}</span><span class="n">${x.n}</span>${x.w?`<span class="why">${x.w}</span>`:""}</div>`;
@@ -399,7 +423,7 @@ function renderPlan(){
     return `<div class="term${p.s?" summer":""}"><h3>${p.t}<span>${p.i.length} materia${p.i.length>1?"s":""}</span></h3>${items}</div>`;
   }).join("");
 }
-planEl.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){select(g.dataset.go);document.getElementById("n-"+g.dataset.go).scrollIntoView({block:"center",inline:"center",behavior:"smooth"})}});
+[planEl,planbEl].forEach(el=>el.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){select(g.dataset.go);document.getElementById("n-"+g.dataset.go).scrollIntoView({block:"center",inline:"center",behavior:"smooth"})}}));
 
 // refresh all status
 function refresh(){
